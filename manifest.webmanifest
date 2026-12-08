@@ -1,0 +1,25 @@
+{
+  "name": "Morabaraba – Världens spel",
+  "short_name": "Morabaraba",
+  "description": "Tolv kor var, ett bräde med diagonaler och tre i rad. Kvarnspelet från Sydafrika, Lesotho och Botswana.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1e4cf",
+  "theme_color": "#f1e4cf",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
