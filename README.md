@@ -1,18 +1,28 @@
 # Morabaraba
 
-Tolv kor var på ett bräde med diagonaler. Få tre i rad och ta en av motståndarens kor! En app i serien **Världens spel** på Skolappar: lär dig reglerna steg för steg,
-spela mot Kotten eller mot en kompis på samma skärm, och se var spelet kommer ifrån.
-Adress: https://morabaraba.skolappar.org/ (inte publicerad ännu).
+Morabaraba: kvarnspelet från södra Afrika där pjäserna kallas kor. Tolv kor var, diagonaler på brädet och tre i rad. Lär dig steg för steg, spela mot Kotten eller en kompis. För åk 4–9. Fungerar offline.
 
-Plain HTML/CSS/JS, inget byggsteg, inga externa anrop när appen körs, fungerar offline (`sw.js`).
+![Morabaraba](https://www.skolappar.org/images/58150e835e69ea7eaa09f8c6515bf183.png)
 
-- `index.html` – sidan: startvy, spelvy och kortet "Var kommer spelet ifrån?"
-- `app.js` – det här spelets regeltexter, övning ("Lär dig"), färger och kulturkortets innehåll
-- `kvarn-motor.js` – regelmotorn (delas med Kvarnen: `KVARN.skapa({pieces: 12, diagonals: true})`)
-- `ram.js` – seriens gemensamma ram (bräde i SVG, tryck → drag, Kotten, övning, två spelare, slutruta)
-- `ai.js` – Kottens sökning (negamax med alfa-beta), `karta.js` – världskarta och tidslinje
-- `stil.css` – seriens utseende, `larare.html` – lärarsidan med Lgr22 och källor
-- `kotten.js`, `kotten/`, `sma-ljud.js`, `Dockerfile`, `deploy/nginx.conf` – som i de andra apparna
+**Spela:** https://morabaraba.skolappar.org · **På Skolappar:** [skolappar.org/app/morabaraba](https://www.skolappar.org/app/morabaraba) · öppen källkod (MIT)
+
+## Läroplanen
+
+Morabaraba är gjord efter svensk läroplan (Lgr22) men är ännu inte kopplad till ett visst centralt innehåll på Skolappar.
+
+## Om Skolappar
+
+Morabaraba är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Morabaraba körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Regler (så som appen spelar dem)
 
@@ -49,3 +59,13 @@ __mb.next()              // next tutorial step
 Texten, reglerna i appen och spelets uppbyggnad skrevs med AI när spelet byggdes och ligger färdiga
 i appen. Kotten är en vanlig sökning i webbläsaren. Inget skickas till någon AI när barnet spelar,
 inget barns data lämnar enheten och barnet kan därför aldrig få ett oväntat svar.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
