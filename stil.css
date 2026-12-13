@@ -186,3 +186,5 @@ details.vuxen a { color: var(--lank); font-weight: 700; }
    88 px in, screens without a top row start 80 px down. */
 .start-inner, .ursprung-inner { padding-top: calc(80px + env(safe-area-inset-top)); }
 .spel-topp { min-height: calc(80px + env(safe-area-inset-top)); padding-left: calc(88px + env(safe-area-inset-left)); }
+/* 390 px phones: the game title wraps instead of being cut ("Två spe…") */
+@media (max-width: 480px) { .spel-topp h2 { font-size: 16px; white-space: normal; line-height: 1.15; } }
